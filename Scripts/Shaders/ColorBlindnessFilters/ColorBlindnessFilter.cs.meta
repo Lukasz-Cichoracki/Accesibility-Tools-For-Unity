@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 49dd928972f7c1948a9a468449b5cad0
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _highContrastMaterial: {fileID: 2100000, guid: a0b57f8a819c6864f86cd78256b9bbee, type: 2}
+  - _colorBlindnessFilterMaterial: {fileID: 2100000, guid: 1c4867097a863644b8cfdf98c2631af0, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
