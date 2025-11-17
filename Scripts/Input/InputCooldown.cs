@@ -1,36 +1,34 @@
+using System.Collections.Generic;
 using Unity.VisualScripting.InputSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 
-public class InputCooldown : MonoBehaviour
+public class InputCooldown : InputProcessor<float>
 {
-    [SerializeField] private bool _isEnabled;
+    public static float Cooldown = 0.5f;
+    private Dictionary<string, float> keyBlockTimers = new Dictionary<string, float>();
 
-    private float _blockTime;
-    private float _blockDuration = 0.5f;
-    private bool _isBlocked = false;
+    public override float Process(float value, InputControl control) {
 
-    private void OnEnable() {
-        InputSystem.onEvent += OnInputEvent;
-    }
-
-    public void BlockInput() {
-        _blockTime = Time.realtimeSinceStartup + _blockDuration;
-    }
-
-    void OnInputEvent(UnityEngine.InputSystem.LowLevel.InputEventPtr ptr, InputDevice device) {
-        if (Time.realtimeSinceStartup >= _blockTime) {
-            return;
+        ButtonControl button = control as ButtonControl;
+        if (button != null) {
+            return value;
         }
 
-    }
+        if (value > 0f) {
+            if (keyBlockTimers.TryGetValue(control.name, out float timer)) {
+                if (Time.time < timer) {
+                    return 0;
+                }
+            }
+        }
 
-    private void OnDisable() {
-        InputSystem.onEvent -= OnInputEvent;
-    }
+        if (button.wasReleasedThisFrame && value > 0f) {
+            keyBlockTimers[control.name] = Time.time + Cooldown;
+        }
 
-    private void OnDestroy() {
-        InputSystem.onEvent -= OnInputEvent;
+        return value;
     }
 }
