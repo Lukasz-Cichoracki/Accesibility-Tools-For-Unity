@@ -1,7 +1,7 @@
 ﻿public enum SoundDistance
 {
-    VeryClose,
+    Nearby,
     Close,
     Far,
-    VeryFar
+    Faraway
 }

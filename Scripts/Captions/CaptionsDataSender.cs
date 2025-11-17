@@ -4,25 +4,25 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class ContextualCaptions : MonoBehaviour
+public class CaptionsDataSender : MonoBehaviour
 {
     [SerializeField] private Transform _playerPosition;
 
-    public event EventHandler<OnDataRecievedEventArgs> OnDataRecieved;
+    public event EventHandler<OnDataSendEventArgs> OnDataSend;
 
-    public class OnDataRecievedEventArgs : EventArgs {
+    public class OnDataSendEventArgs : EventArgs {
         public string SoundName { get; private set; }
         public SoundDistance SoundDistance { get; private set; }
         public SoundDirection SoundDirection { get; private set; }
 
-        public OnDataRecievedEventArgs(string soundName, SoundDistance soundDistance, SoundDirection soundDirection) {
+        public OnDataSendEventArgs(string soundName, SoundDistance soundDistance, SoundDirection soundDirection) {
             SoundName = soundName;
             SoundDistance = soundDistance;
             SoundDirection = soundDirection;
         }
     }
 
-    private const float VERY_CLOSE_THERSHOLD = 5f;
+    private const float NERBY_THRESHOLD = 5f;
     private const float CLOSE_THRESHOLD = 10f;
     private const float FAR_THRESHOLD = 25f;
 
@@ -36,7 +36,7 @@ public class ContextualCaptions : MonoBehaviour
         SoundDistance soundDistance = GetSoundDistance(data.Position);
         SoundDirection soundDirection = GetSoundDirection(data.Position, true);
 
-        OnDataRecieved?.Invoke(this, new OnDataRecievedEventArgs(soundName,soundDistance,soundDirection));
+        OnDataSend?.Invoke(this, new OnDataSendEventArgs(soundName,soundDistance,soundDirection));
     }
 
     private void OnDestroy() {
@@ -52,8 +52,8 @@ public class ContextualCaptions : MonoBehaviour
         SoundDirection direction = angle switch {
             > -45f and <= 45f => SoundDirection.Forward,
             > 45f and <= 135f => SoundDirection.Right,
-            < -45 and >= -135 => SoundDirection.Left,
-            _ => SoundDirection.Back,
+            > 135 or < -135 => SoundDirection.Back,
+            >= -135 and < -45f => SoundDirection.Left,
         };
 
         return direction;
@@ -62,10 +62,10 @@ public class ContextualCaptions : MonoBehaviour
     private SoundDistance GetSoundDistance(Vector3 soundPosition){ 
         float distance = Vector3.Distance(_playerPosition.position, soundPosition);
         SoundDistance soundDistance = distance switch {
-            <= VERY_CLOSE_THERSHOLD => SoundDistance.VeryClose,
-            > VERY_CLOSE_THERSHOLD and <= CLOSE_THRESHOLD => SoundDistance.Close,
+            <= NERBY_THRESHOLD => SoundDistance.Nearby,
+            > NERBY_THRESHOLD and <= CLOSE_THRESHOLD => SoundDistance.Close,
             > CLOSE_THRESHOLD and <= FAR_THRESHOLD => SoundDistance.Far,
-            _ => SoundDistance.VeryFar
+            _ => SoundDistance.Faraway
         };
         return soundDistance;
     }

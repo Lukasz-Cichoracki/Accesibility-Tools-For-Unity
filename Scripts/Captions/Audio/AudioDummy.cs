@@ -22,6 +22,9 @@ public class AudioDummy : MonoBehaviour, ISoundNotifier
             case 2:
                 OnSoundPlayed?.Invoke(new AudioData("Very Long Noise Testeeeeeee", new Vector3(100f, 1f, 5f)));
                 break;
+            case 3:
+                OnSoundPlayed?.Invoke(new AudioData("Back Noise", new Vector3(0f, 0f, -45f)));
+                break;
             default:
                 OnSoundPlayed?.Invoke(new AudioData("Zombie Groans", new Vector3(-100f, -100f, -100f)));
                 break;

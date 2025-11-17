@@ -7,15 +7,14 @@ using UnityEngine;
 public class CaptionsVisual : MonoBehaviour
 {
     //Temp
-    [SerializeField] private ContextualCaptions _captionsSystem;
+    [SerializeField] private CaptionsDataSender _captionsSystem;
 
     [SerializeField] private bool _areCaptionsEnabled;
 
     [SerializeField] private Position _position;
     [SerializeField] private float _offset;
-    [SerializeField] private Vector2 _size;
 
-    [SerializeField] private int _maxElements = 5;
+    [SerializeField] private int _maxElements = 6;
     [SerializeField] private int _elementSpacing = 5;
     [SerializeField] private float _captionDuration = 5f;
     [SerializeField] private CaptionsPrefs _textElement;
@@ -33,11 +32,11 @@ public class CaptionsVisual : MonoBehaviour
     private void EnableCaptions() {
         _rectTransform = GetComponent<RectTransform>();
         SetCaptionsPosition(_position, _offset);
-        _captionsSystem.OnDataRecieved += OnDataRecieved;
+        _captionsSystem.OnDataSend += OnDataRecieved;
         UpdateLayout();
     }
 
-    private void OnDataRecieved(object sender, ContextualCaptions.OnDataRecievedEventArgs e) {
+    private void OnDataRecieved(object sender, CaptionsDataSender.OnDataSendEventArgs e) {
         AddCaption(e.SoundName, e.SoundDistance.ToString(), e.SoundDirection.ToString());
     }
 

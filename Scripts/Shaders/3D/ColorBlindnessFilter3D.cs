@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Camera))]
-public class ColorBlindnessFilter : MonoBehaviour
+public class ColorBlindnessFilter3D : MonoBehaviour
 {
 
     [SerializeField] private Material _highContrastMaterial;
