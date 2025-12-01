@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Threading;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CaptionsVisual : MonoBehaviour
 {
     //Temp
     [SerializeField] private CaptionsDataSender _captionsSystem;
+    [SerializeField] private Image _backgroundImage;
 
     [SerializeField] private bool _areCaptionsEnabled;
 

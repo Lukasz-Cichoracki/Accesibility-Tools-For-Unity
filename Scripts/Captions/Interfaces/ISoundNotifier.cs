@@ -7,7 +7,7 @@ public interface ISoundNotifier
 {
     event Action<AudioData> OnSoundPlayed;
 
-    void DetectSound();
+    void DetectSound(AudioData data);
     void Register();
     void Unregister();
 }

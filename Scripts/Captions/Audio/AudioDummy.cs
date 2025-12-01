@@ -10,27 +10,8 @@ public class AudioDummy : MonoBehaviour, ISoundNotifier
     private float timer = 0;
     [SerializeField] float maxTime = 10f;
 
-    public void DetectSound() {
-        int rand = UnityEngine.Random.Range(0, 5);
-        switch (rand) {
-            case 0:
-                OnSoundPlayed?.Invoke(new AudioData("Footsteps", new Vector3(-1f, -1f, -1f)));
-                break;
-            case 1:
-                OnSoundPlayed?.Invoke(new AudioData("Breaking Glass", new Vector3(25f, 1f, 5f)));
-                break;
-            case 2:
-                OnSoundPlayed?.Invoke(new AudioData("Very Long Noise Testeeeeeee", new Vector3(100f, 1f, 5f)));
-                break;
-            case 3:
-                OnSoundPlayed?.Invoke(new AudioData("Back Noise", new Vector3(0f, 0f, -45f)));
-                break;
-            default:
-                OnSoundPlayed?.Invoke(new AudioData("Zombie Groans", new Vector3(-100f, -100f, -100f)));
-                break;
-        }
-
-
+    public void DetectSound(AudioData data) {
+        OnSoundPlayed?.Invoke(data);
     }
 
     private void OnEnable() {
@@ -60,7 +41,27 @@ public class AudioDummy : MonoBehaviour, ISoundNotifier
             return;
         }
         timer = maxTime;
-        DetectSound();
+
+        int rand = UnityEngine.Random.Range(0, 5);
+        AudioData data;
+        switch (rand) {
+            case 0:
+                data = new AudioData("Footsteps", new Vector3(-1f, -1f, -1f));
+                break;
+            case 1:
+                data = new AudioData("Door opened", new Vector3(-100f, -1f, -1f));
+                break;
+            case 2:
+                data = new AudioData("Breaking glass", new Vector3(25f, 5f, -1f));
+                break;
+            case 3:
+                data = new AudioData("Entering beehive", new Vector3(5f, 2f, 1f));
+                break;
+            default:
+                data = new AudioData("Drinking", new Vector3(100f, 100f, 100f));
+                break;
+        }
+        DetectSound(data);
     }
 
     private void OnDestroy() {
